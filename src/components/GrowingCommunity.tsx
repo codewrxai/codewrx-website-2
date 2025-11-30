@@ -4,7 +4,7 @@ import heroGraphic from 'figma:asset/6c67c3b5ee8cb78d85e63e3aacfd9c6d93bd419c.pn
 export function GrowingCommunity() {
   return (
     <div id="community" className="py-12 md:py-20 bg-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
         {/* Main Header */}
         <div className="text-center mb-10 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-purple-700 mb-4 md:mb-6">Join Over 1,400 Developers</h2>

@@ -2,7 +2,7 @@ import { ExternalLink } from 'lucide-react';
 
 export function CTASection() {
   return (
-    <section className="relative py-12 md:py-20 px-4 md:px-6 overflow-hidden bg-gradient-to-br from-purple-700 via-purple-600 to-indigo-700">
+    <section className="relative py-12 md:py-20 px-4 sm:px-6 overflow-hidden bg-gradient-to-br from-purple-700 via-purple-600 to-indigo-700">
       {/* Floating Blur Orbs */}
       <div className="absolute top-10 left-20 w-72 h-72 bg-pink-500/30 rounded-full blur-3xl"></div>
       <div className="absolute bottom-10 right-20 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl"></div>

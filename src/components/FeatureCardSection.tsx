@@ -2,7 +2,7 @@ import { Zap, Globe, Sparkles, Gamepad2, ChevronDown } from 'lucide-react';
 
 export function FeatureCardSection() {
   return (
-    <div id="features" className="py-8 md:py-12 px-4 md:px-6 bg-white relative overflow-hidden">
+    <div id="features" className="py-8 md:py-12 px-4 sm:px-6 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
         {/* Feature Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 max-w-3xl mx-auto">
@@ -12,8 +12,8 @@ export function FeatureCardSection() {
               <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center mb-1.5 shadow-md">
                 <Zap className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-base font-bold text-purple-700">Lightning Fast</h3>
-              <p className="text-xs font-normal text-black leading-relaxed">
+              <h3 className="text-sm sm:text-base font-bold text-purple-700">Lightning Fast</h3>
+              <p className="text-xs sm:text-sm font-normal text-black leading-relaxed">
                 Build or port games 8.5x faster with AI-powered development tools
               </p>
             </div>
@@ -25,8 +25,8 @@ export function FeatureCardSection() {
               <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center mb-1.5 shadow-md">
                 <Globe className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-base font-bold text-purple-700">Web-First</h3>
-              <p className="text-xs font-normal text-black leading-relaxed">
+              <h3 className="text-sm sm:text-base font-bold text-purple-700">Web-First</h3>
+              <p className="text-xs sm:text-sm font-normal text-black leading-relaxed">
                 Deploy directly to the web with optimized performance
               </p>
             </div>
@@ -38,8 +38,8 @@ export function FeatureCardSection() {
               <div className="w-10 h-10 bg-gradient-to-br from-pink-400 to-purple-500 rounded-lg flex items-center justify-center mb-1.5 shadow-md">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-base font-bold text-purple-700">AI-Powered</h3>
-              <p className="text-xs font-normal text-black leading-relaxed">
+              <h3 className="text-sm sm:text-base font-bold text-purple-700">AI-Powered</h3>
+              <p className="text-xs sm:text-sm font-normal text-black leading-relaxed">
                 CODEWRX AI handles complex development tasks automatically
               </p>
             </div>
@@ -51,8 +51,8 @@ export function FeatureCardSection() {
               <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-700 rounded-lg flex items-center justify-center mb-1.5 shadow-md">
                 <Gamepad2 className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-base font-bold text-purple-700">Unity Integration</h3>
-              <p className="text-xs font-normal text-black leading-relaxed">
+              <h3 className="text-sm sm:text-base font-bold text-purple-700">Unity Integration</h3>
+              <p className="text-xs sm:text-sm font-normal text-black leading-relaxed">
                 Seamlessly integrates with Unity game engine for enhanced development workflow
               </p>
             </div>

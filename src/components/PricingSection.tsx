@@ -2,7 +2,7 @@ import { Check } from 'lucide-react';
 
 export function PricingSection() {
   return (
-    <section id="pricing" className="relative py-12 md:py-20 px-4 md:px-6 overflow-hidden bg-gradient-to-br from-orange-400 via-peach-400 to-pink-400">
+    <section id="pricing" className="relative py-12 md:py-20 px-4 sm:px-6 overflow-hidden bg-gradient-to-br from-orange-400 via-peach-400 to-pink-400">
       {/* Floating Blur Orbs */}
       <div className="absolute top-20 left-10 w-64 h-64 bg-purple-500/30 rounded-full blur-3xl"></div>
       <div className="absolute bottom-20 right-10 w-80 h-80 bg-yellow-400/20 rounded-full blur-3xl"></div>

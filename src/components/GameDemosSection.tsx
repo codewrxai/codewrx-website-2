@@ -28,7 +28,7 @@ export function GameDemosSection() {
         />
       </div>
       
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 overflow-x-hidden">
         {/* Technology Advantages Header */}
         <div className="relative text-center mb-8 md:mb-12">
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-6 md:mb-8 max-w-5xl mx-auto px-4">
@@ -79,23 +79,23 @@ export function GameDemosSection() {
                   
                   {/* PC Controls - Only for Burnout */}
                   {game.title === 'Burnout' && (
-                    <div className="space-y-3 bg-purple-50 rounded-xl p-5 border border-purple-200">
-                      <h4 className="font-semibold text-purple-900 mb-3">PC Controls:</h4>
-                      <div className="flex items-start gap-3">
-                        <Gamepad2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-gray-700">
+                    <div className="space-y-3 bg-purple-50 rounded-xl p-4 sm:p-5 border border-purple-200">
+                      <h4 className="font-semibold text-purple-900 mb-3 text-sm sm:text-base">PC Controls:</h4>
+                      <div className="flex items-start gap-2 sm:gap-3">
+                        <Gamepad2 className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                        <p className="text-xs sm:text-sm text-gray-700">
                           <span className="font-medium">Gamepad controller:</span> "A" to initiate Nitro Speed Boost
                         </p>
                       </div>
-                      <div className="flex items-start gap-3">
-                        <Gamepad2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-gray-700">
+                      <div className="flex items-start gap-2 sm:gap-3">
+                        <Gamepad2 className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                        <p className="text-xs sm:text-sm text-gray-700">
                           <span className="font-medium">Burnout Donuts:</span> Stick hard left or right with "B" and right trigger full throttle
                         </p>
                       </div>
-                      <div className="flex items-start gap-3">
-                        <Keyboard className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-gray-700">
+                      <div className="flex items-start gap-2 sm:gap-3">
+                        <Keyboard className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                        <p className="text-xs sm:text-sm text-gray-700">
                           <span className="font-medium">Keyboard controls:</span> WASD or arrows and spacebar for brakes
                         </p>
                       </div>
@@ -104,17 +104,17 @@ export function GameDemosSection() {
                   
                   {/* PC Controls - Only for Grip */}
                   {game.title === 'Grip' && (
-                    <div className="space-y-3 bg-purple-50 rounded-xl p-5 border border-purple-200">
-                      <h4 className="font-semibold text-purple-900 mb-3">PC Controls:</h4>
-                      <div className="flex items-start gap-3">
-                        <Gamepad2 className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-gray-700">
+                    <div className="space-y-3 bg-purple-50 rounded-xl p-4 sm:p-5 border border-purple-200">
+                      <h4 className="font-semibold text-purple-900 mb-3 text-sm sm:text-base">PC Controls:</h4>
+                      <div className="flex items-start gap-2 sm:gap-3">
+                        <Gamepad2 className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                        <p className="text-xs sm:text-sm text-gray-700">
                           <span className="font-medium">Gamepad controller:</span> Standard
                         </p>
                       </div>
-                      <div className="flex items-start gap-3">
-                        <Keyboard className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-gray-700">
+                      <div className="flex items-start gap-2 sm:gap-3">
+                        <Keyboard className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 flex-shrink-0 mt-0.5" />
+                        <p className="text-xs sm:text-sm text-gray-700">
                           <span className="font-medium">Keyboard controls:</span> Arrows or WASD
                         </p>
                       </div>

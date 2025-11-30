@@ -16,13 +16,13 @@ export function Hero() {
   return (
     <div>
       {/* Navigation Bar */}
-      <nav className="bg-white border-b border-gray-200 px-6 py-4 relative z-20 shadow-sm">
+      <nav className="bg-white border-b border-gray-200 px-4 sm:px-6 py-4 relative z-20 shadow-sm">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center">
             <img 
               src="https://codewrx-images.s3.us-west-1.amazonaws.com/CDWRX-text-logoArtboard+1500.png" 
               alt="CodeWRX Logo" 
-              className="h-10 w-auto"
+              className="h-8 sm:h-10 w-auto"
             />
           </Link>
 
@@ -65,7 +65,7 @@ export function Hero() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 mt-2 mx-6 bg-white rounded-2xl p-6 space-y-4 shadow-2xl border border-gray-200">
+          <div className="md:hidden absolute top-full left-0 right-0 mt-2 mx-4 sm:mx-6 bg-white rounded-2xl p-6 space-y-4 shadow-2xl border border-gray-200 z-30">
             {menuItems.map((item) => (
               item.isRoute ? (
                 <Link
@@ -109,11 +109,11 @@ export function Hero() {
           <source src="https://codewrx-images.s3.us-west-1.amazonaws.com/2024-05-29+08-29-42_1_1.mp4" type="video/mp4" />
         </video>
         
-        {/* Decorative Elements */}
-        <div className="absolute top-20 left-10 w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
-        <div className="absolute top-40 right-20 w-3 h-3 bg-green-400 rounded-full animate-pulse" style={{ animationDelay: '0.5s' }}></div>
-        <div className="absolute bottom-32 left-1/4 w-2 h-2 bg-orange-400 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute top-1/3 right-1/3 w-2 h-2 bg-pink-400 rounded-full animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+        {/* Decorative Elements - Hidden on mobile for cleaner look */}
+        <div className="hidden sm:block absolute top-20 left-10 w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
+        <div className="hidden sm:block absolute top-40 right-20 w-3 h-3 bg-green-400 rounded-full animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+        <div className="hidden sm:block absolute bottom-32 left-1/4 w-2 h-2 bg-orange-400 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="hidden sm:block absolute top-1/3 right-1/3 w-2 h-2 bg-pink-400 rounded-full animate-pulse" style={{ animationDelay: '1.5s' }}></div>
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-4xl mx-auto text-center px-6 py-12 md:py-20 flex flex-col items-center justify-center min-h-[400px] md:min-h-[600px]">
