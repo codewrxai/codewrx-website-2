@@ -145,7 +145,7 @@ export function ConversionDemo() {
               href="https://github.com/tomerlieber/Unity-Game-The-Survivor-Tank"
               target="_blank"
               rel="noopener noreferrer"
-              className="block p-5 md:p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-blue-200"
+              className="block p-5 md:p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-blue-200 relative"
             >
               <div className="space-y-3 md:space-y-4">
                 <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-gray-600 to-gray-800 rounded-xl flex items-center justify-center mb-3 md:mb-4 shadow-md">
@@ -156,6 +156,7 @@ export function ConversionDemo() {
                   Unity project source code
                 </p>
               </div>
+              <ExternalLink className="absolute bottom-4 right-4 w-5 h-5 text-blue-600 opacity-70" />
             </a>
 
             {/* Converted Tanks Game */}
@@ -179,6 +180,7 @@ export function ConversionDemo() {
                   Featured
                 </span>
               </div>
+              <ExternalLink className="absolute bottom-4 right-4 w-5 h-5 text-purple-600 opacity-70" />
             </a>
 
             {/* Developer Documentation */}
@@ -186,7 +188,7 @@ export function ConversionDemo() {
               href="https://docs.google.com/document/d/1wNu3YRtbSPs5052EvCMQ9H0-2J8YS5FWqYnbdKWVvKE/edit?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              className="block p-5 md:p-6 bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-pink-200"
+              className="block p-5 md:p-6 bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-pink-200 relative"
             >
               <div className="space-y-3 md:space-y-4">
                 <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-xl flex items-center justify-center mb-3 md:mb-4 shadow-md">
@@ -197,6 +199,7 @@ export function ConversionDemo() {
                   Tutorial and documentation
                 </p>
               </div>
+              <ExternalLink className="absolute bottom-4 right-4 w-5 h-5 text-pink-600 opacity-70" />
             </a>
           </div>
         </div>
