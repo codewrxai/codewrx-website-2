@@ -83,7 +83,7 @@ export function ConversionDemo() {
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-gray-900 mb-4 md:mb-6">
             AI Powered Game Conversions
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-white max-w-4xl mx-auto leading-relaxed">
             Watch CodeWRX AI Agent convert a complete Unity game to high-performance web-playable BabylonJS code in under 5 minutes
           </p>
         </div>
