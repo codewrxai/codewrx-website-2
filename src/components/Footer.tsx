@@ -1,7 +1,8 @@
-import { Github, Youtube, MessageCircle, HelpCircle } from 'lucide-react';
+import { Github, Youtube, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { ContactModal } from './ContactModal';
+import { DiscordIcon } from './icons/DiscordIcon';
 
 export function Footer() {
   const [contactModalOpen, setContactModalOpen] = useState(false);
@@ -28,7 +29,7 @@ export function Footer() {
             className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-purple-600 hover:text-white transition-all shadow-md"
             aria-label="Discord"
           >
-            <MessageCircle className="w-5 h-5" />
+            <DiscordIcon className="w-5 h-5" />
           </a>
           <a 
             href="https://github.com/codewrxai" 
