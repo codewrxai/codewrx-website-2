@@ -23,7 +23,7 @@ export function Tutorial() {
       <div className="bg-purple-50 border-b border-purple-100 px-4 sm:px-6 py-3">
         <button
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-2 text-purple-700 hover:text-purple-900 transition-colors font-semibold"
+          className="inline-flex items-center gap-2 text-purple-700 hover:text-purple-900 transition-colors font-semibold cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5" />
           <span>Back to Home</span>
