@@ -79,17 +79,17 @@ export function ConversionDemo() {
 
       <div className="relative max-w-7xl mx-auto px-4 md:px-6">
         {/* Header */}
-        <div className="text-center mb-10 md:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-gray-900 mb-4 md:mb-6">
-            AI Powered Game Conversions
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 md:mb-6 px-4">
+            Unity to Web Conversion Demo
           </h2>
-          <p className="text-base sm:text-lg md:text-xl text-white max-w-4xl mx-auto leading-relaxed">
-            Watch CodeWRX AI Agent convert a complete Unity game to high-performance web-playable BabylonJS code in under 5 minutes
+          <p className="text-sm sm:text-base md:text-lg text-white/90 max-w-2xl mx-auto font-normal px-4">
+            See how CodeWRX converts Unity games to high-performance web experiences in minutes
           </p>
         </div>
 
-        {/* Main Conversion Demo */}
-        <div className="flex flex-col lg:flex-row gap-6 md:gap-8 items-center justify-center mb-12 md:mb-16">
+        {/* Demo Comparison Section */}
+        <div className="flex justify-center mb-16 md:mb-24 max-w-6xl mx-auto">
           {/* Converted Game */}
           <div className="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-pink-200 max-w-lg w-full">
             <div className="relative group cursor-pointer" onClick={handleDemoClick}>
@@ -114,94 +114,87 @@ export function ConversionDemo() {
             
             {/* Info Section */}
             <div className="p-5 md:p-6 space-y-3 md:space-y-4">
-              <h3 className="font-bold text-lg md:text-2xl text-purple-700">
-                Converted Web-Playable Game
-              </h3>
-              <p className="text-sm md:text-base text-gray-700 leading-relaxed">
-                Play the classic Unity Tanks tutorial game, now running fully in your browser with WebGL/WebGPU—no downloads, no launchers, just instant gaming.
-              </p>
-              
-              {/* Feature Tags */}
-              <div className="flex flex-wrap gap-2">
-                <span className="bg-pink-100 border border-pink-200 text-pink-800 text-xs px-2 md:px-3 py-1 rounded-full">BabylonJS</span>
-                <span className="bg-pink-100 border border-pink-200 text-pink-800 text-xs px-2 md:px-3 py-1 rounded-full">WebGL</span>
-                <span className="bg-pink-100 border border-pink-200 text-pink-800 text-xs px-2 md:px-3 py-1 rounded-full">Web Native</span>
+              <div className="space-y-1 flex items-center gap-2 md:gap-3">
+                <h3 className="text-xl md:text-2xl font-bold text-purple-700">Tanks</h3>
+                <img src={unityLogo} alt="Unity" className="h-5 md:h-6" />
               </div>
+              <p className="text-sm md:text-base text-black leading-relaxed">
+                Unity to web native BabylonJS conversion example
+              </p>
+              <button 
+                onClick={handleDemoClick}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white px-5 md:px-6 py-2.5 md:py-3 rounded-full hover:shadow-xl transition-all transform hover:scale-105 text-sm md:text-base"
+              >
+                Play Now
+                <ExternalLink className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Video Section */}
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden mb-12 md:mb-16 max-w-4xl mx-auto border border-gray-200">
-          <div className="p-6 md:p-8 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-pink-50">
-            <h3 className="text-xl md:text-3xl font-bold text-purple-700 mb-2 md:mb-3">
-              Watch the AI Conversion Process
-            </h3>
-            <p className="text-sm md:text-base text-gray-700">
-              See CodeWRX AI Agent analyze Unity projects and generate optimized BabylonJS code in real-time
-            </p>
+        {/* Developer Resources Section */}
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-6 md:mb-8">
+            <h3 className="text-2xl sm:text-3xl text-white mb-3 md:mb-4 px-4">Developer Resources</h3>
+            <p className="text-base sm:text-lg text-white/90 px-4">Explore the source code and documentation</p>
           </div>
 
-          {/* Video Player */}
-          <div className="relative aspect-video bg-black">
-            {!videoError ? (
-              <video 
-                className="w-full h-full"
-                controls
-                poster="https://codewrx-images.s3.us-west-1.amazonaws.com/TanksCapture.JPG"
-                onError={() => setVideoError(true)}
-              >
-                <source src="https://codewrx-images.s3.us-west-1.amazonaws.com/Unity+Tanks+Tutorial+CodeWRX+AI+Agent+Conversion+Demo+Video.mp4" type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gray-100">
-                <p className="text-gray-600">Video unavailable</p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Additional Resources */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 max-w-4xl mx-auto border border-gray-200">
-          <h3 className="text-xl md:text-2xl font-bold text-purple-700 mb-4 md:mb-6 text-center">
-            Resources & Documentation
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            <a 
-              href="https://github.com/BabylonJS/UnityExporter"
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6">
+            {/* Original Tanks Game */}
+            <a
+              href="https://github.com/tomerlieber/Unity-Game-The-Survivor-Tank"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-3 md:gap-4 p-4 md:p-5 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl hover:shadow-md transition-all border border-purple-200"
+              className="block p-5 md:p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-blue-200"
             >
-              <div className="bg-purple-600 rounded-lg p-2 md:p-2.5">
-                <Github className="w-5 h-5 md:w-6 md:h-6 text-white" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-purple-900 mb-1 text-sm md:text-base">
-                  Unity Exporter
-                </h4>
-                <p className="text-xs md:text-sm text-gray-700">
-                  View the open-source Unity to BabylonJS exporter on GitHub
+              <div className="space-y-3 md:space-y-4">
+                <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-gray-600 to-gray-800 rounded-xl flex items-center justify-center mb-3 md:mb-4 shadow-md">
+                  <Github className="w-6 h-6 md:w-8 md:h-8 text-white" />
+                </div>
+                <h3 className="text-lg md:text-xl text-purple-700">Original Tanks Game</h3>
+                <p className="text-sm md:text-base text-black leading-relaxed">
+                  Unity project source code
                 </p>
               </div>
             </a>
 
-            <a 
-              href="https://www.babylontoolkit.com/"
+            {/* Converted Tanks Game */}
+            <a
+              href="https://github.com/codewrxai/TankGame/tree/nishan"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-3 md:gap-4 p-4 md:p-5 bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl hover:shadow-md transition-all border border-pink-200"
+              className="block p-5 md:p-6 bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-purple-300 relative"
             >
-              <div className="bg-pink-600 rounded-lg p-2 md:p-2.5">
-                <FileText className="w-5 h-5 md:w-6 md:h-6 text-white" />
+              <div className="space-y-3 md:space-y-4">
+                <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center mb-3 md:mb-4 shadow-md">
+                  <Github className="w-6 h-6 md:w-8 md:h-8 text-white" />
+                </div>
+                <h3 className="text-lg md:text-xl text-purple-700">Converted Tanks Game</h3>
+                <p className="text-sm md:text-base text-black leading-relaxed">
+                  BabylonJS converted version
+                </p>
               </div>
-              <div>
-                <h4 className="font-semibold text-pink-900 mb-1 text-sm md:text-base">
-                  Documentation
-                </h4>
-                <p className="text-xs md:text-sm text-gray-700">
-                  Learn how to use the Babylon Toolkit for game development
+              <div className="absolute top-3 right-3">
+                <span className="bg-gradient-to-r from-purple-600 to-purple-700 text-white text-xs px-2 md:px-3 py-1 rounded-full shadow-md">
+                  Featured
+                </span>
+              </div>
+            </a>
+
+            {/* Developer Documentation */}
+            <a
+              href="https://docs.google.com/document/d/1wNu3YRtbSPs5052EvCMQ9H0-2J8YS5FWqYnbdKWVvKE/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block p-5 md:p-6 bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 border-2 border-pink-200"
+            >
+              <div className="space-y-3 md:space-y-4">
+                <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-xl flex items-center justify-center mb-3 md:mb-4 shadow-md">
+                  <FileText className="w-6 h-6 md:w-8 md:h-8 text-white" />
+                </div>
+                <h3 className="text-lg md:text-xl text-purple-700">Developer Documentation</h3>
+                <p className="text-sm md:text-base text-black leading-relaxed">
+                  Tutorial and documentation
                 </p>
               </div>
             </a>
