@@ -92,31 +92,35 @@ export function ContactModal({ open, onOpenChange }: ContactModalProps) {
             maxWidth: '32rem',
             maxHeight: '85vh',
             overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch',
             zIndex: 9999,
           }}
         >
           {/* Header */}
-          <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 rounded-t-3xl flex items-center justify-between">
-            <Dialog.Title className="text-2xl font-bold text-purple-700">
+          <div className="sticky top-0 bg-white border-b border-gray-200 px-4 sm:px-6 py-3 sm:py-4 rounded-t-3xl flex items-center justify-between">
+            <Dialog.Title className="text-xl sm:text-2xl font-bold text-purple-700">
               Get in Touch
             </Dialog.Title>
-            <Dialog.Close className="text-gray-400 hover:text-gray-600 transition-colors">
+            <Dialog.Close 
+              className="text-gray-400 hover:text-gray-600 transition-colors p-2 -mr-2"
+              aria-label="Close"
+            >
               <X className="w-6 h-6" />
             </Dialog.Close>
           </div>
 
           {/* Content */}
-          <div className="px-6 py-6">
+          <div className="px-4 sm:px-6 py-4 sm:py-6">
             {submitSuccess ? (
-              <div className="flex flex-col items-center justify-center py-12 space-y-4">
-                <CheckCircle className="w-16 h-16 text-green-500" />
-                <h3 className="text-xl font-semibold text-gray-900">Message Sent!</h3>
-                <p className="text-gray-600 text-center">
+              <div className="flex flex-col items-center justify-center py-8 sm:py-12 space-y-3 sm:space-y-4">
+                <CheckCircle className="w-12 h-12 sm:w-16 sm:h-16 text-green-500" />
+                <h3 className="text-lg sm:text-xl font-semibold text-gray-900">Message Sent!</h3>
+                <p className="text-sm sm:text-base text-gray-600 text-center px-4">
                   Thank you for reaching out. We'll get back to you soon!
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-5">
                 <Dialog.Description className="text-gray-600 mb-6">
                   Have questions about CodeWRX or the Babylon Toolkit? We'd love to hear from you!
                 </Dialog.Description>
@@ -195,7 +199,8 @@ export function ContactModal({ open, onOpenChange }: ContactModalProps) {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-4 rounded-full font-semibold hover:shadow-xl transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
+                  className="w-full bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-3 sm:py-4 rounded-full font-semibold hover:shadow-xl transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 touch-manipulation"
+                  style={{ minHeight: '48px' }}
                 >
                   {isSubmitting ? (
                     <>
