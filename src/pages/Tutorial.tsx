@@ -1,11 +1,12 @@
 import { ConversionDemo } from '../components/ConversionDemo';
 import { Footer } from '../components/Footer';
-import { Code2, Menu, X } from 'lucide-react';
+import { Code2, Menu, X, ArrowLeft } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export function Tutorial() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   const menuItems = [
     { label: 'Home', href: '/' },
@@ -18,6 +19,17 @@ export function Tutorial() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Back Button */}
+      <div className="bg-purple-50 border-b border-purple-100 px-4 sm:px-6 py-3">
+        <button
+          onClick={() => navigate('/')}
+          className="inline-flex items-center gap-2 text-purple-700 hover:text-purple-900 transition-colors font-semibold"
+        >
+          <ArrowLeft className="w-5 h-5" />
+          <span>Back to Home</span>
+        </button>
+      </div>
+
       {/* Navigation Bar */}
       <nav className="bg-white border-b border-gray-200 px-6 py-4 relative z-20 shadow-sm">
         <div className="flex items-center justify-between">

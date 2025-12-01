@@ -1,7 +1,11 @@
-import { ExternalLink, Zap, Keyboard, Gamepad2, Cpu, Gauge, Box } from 'lucide-react';
+import { ExternalLink, Zap, Keyboard, Gamepad2, Cpu, Gauge, Box, Monitor } from 'lucide-react';
+import { useState } from 'react';
+import * as Dialog from '@radix-ui/react-dialog';
 import backgroundGraphic from 'figma:asset/43fcae5fa0ffa57ee4dc6eaa0e85606e0bee9885.png';
 
 export function GameDemosSection() {
+  const [showMobileAlert, setShowMobileAlert] = useState(false);
+
   const games = [
     {
       title: 'Burnout',
@@ -17,8 +21,65 @@ export function GameDemosSection() {
     },
   ];
 
+  const handlePlayClick = (url: string) => {
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+    
+    if (isMobile) {
+      setShowMobileAlert(true);
+    } else {
+      window.open(url, '_blank');
+    }
+  };
+
   return (
     <div id="demos" className="relative py-16 md:py-24 overflow-hidden bg-white">
+      {/* Mobile Alert Dialog */}
+      <Dialog.Root open={showMobileAlert} onOpenChange={setShowMobileAlert}>
+        <Dialog.Portal>
+          <Dialog.Overlay 
+            style={{ 
+              position: 'fixed',
+              inset: 0,
+              backgroundColor: 'rgba(0, 0, 0, 0.5)',
+              backdropFilter: 'blur(4px)',
+              zIndex: 9998,
+            }}
+          />
+          <Dialog.Content 
+            style={{ 
+              position: 'fixed',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              backgroundColor: 'white',
+              borderRadius: '24px',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+              width: '90vw',
+              maxWidth: '400px',
+              zIndex: 9999,
+              padding: '32px',
+            }}
+          >
+            <div className="text-center">
+              <div className="mx-auto w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                <Monitor className="w-8 h-8 text-purple-600" />
+              </div>
+              <Dialog.Title className="text-xl font-bold text-gray-900 mb-3">
+                PC Browser Required
+              </Dialog.Title>
+              <Dialog.Description className="text-gray-600 mb-6">
+                This demo is playable only on PC browsers with keyboard and gamepad controls.
+              </Dialog.Description>
+              <Dialog.Close asChild>
+                <button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-3 rounded-full font-semibold hover:shadow-xl transition-all">
+                  Got It
+                </button>
+              </Dialog.Close>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+
       {/* Background Graphic - Edge to Edge */}
       <div className="absolute inset-0 pointer-events-none">
         <img 
@@ -67,15 +128,13 @@ export function GameDemosSection() {
                   <p className="text-sm md:text-base font-normal text-gray-700 leading-relaxed mb-4 md:mb-6">
                     {game.description}
                   </p>
-                  <a 
-                    href={game.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => handlePlayClick(game.url)}
                     className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 md:px-8 py-3 md:py-4 rounded-full hover:shadow-xl transition-all transform hover:scale-105 self-start text-sm md:text-base font-semibold mb-4 md:mb-6"
                   >
                     Play Now
                     <ExternalLink className="w-4 h-4 md:w-5 md:h-5" />
-                  </a>
+                  </button>
                   
                   {/* PC Controls - Only for Burnout */}
                   {game.title === 'Burnout' && (
