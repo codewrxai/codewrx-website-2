@@ -1,9 +1,15 @@
 import { Code2, Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { NavigationMenu } from './NavigationMenu';
+import { ContactModal } from './ContactModal';
 
 export function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [videoSrc, setVideoSrc] = useState('');
+  const [videoError, setVideoError] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const menuItems = [
     { label: 'Features', href: '#features' },
@@ -12,6 +18,36 @@ export function Hero() {
     { label: 'Tutorial', href: '/tutorial', isRoute: true },
     { label: 'Pricing', href: '#pricing' }
   ];
+
+  // Responsive video source selection
+  useEffect(() => {
+    const updateVideoSource = () => {
+      const isMobile = window.innerWidth < 768; // md breakpoint
+      setVideoSrc(
+        isMobile
+          ? 'https://codewrx-images.s3.us-west-1.amazonaws.com/2024-05-29+08-29-42_1_1_mobil2.mp4'
+          : 'https://codewrx-images.s3.us-west-1.amazonaws.com/2024-05-29+08-29-42_1_1.mp4'
+      );
+    };
+
+    updateVideoSource();
+    window.addEventListener('resize', updateVideoSource);
+    return () => window.removeEventListener('resize', updateVideoSource);
+  }, []);
+
+  // Click outside to close mobile menu
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    if (mobileMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => document.removeEventListener('mousedown', handleClickOutside);
+    }
+  }, [mobileMenuOpen]);
 
   return (
     <div>
@@ -28,30 +64,13 @@ export function Hero() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            {menuItems.map((item) => (
-              item.isRoute ? (
-                <Link
-                  key={item.label}
-                  to={item.href}
-                  className="text-sm text-gray-700 hover:text-purple-600 transition-colors"
-                  style={{ fontWeight: 600 }}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-sm text-gray-700 hover:text-purple-600 transition-colors"
-                  style={{ fontWeight: 600 }}
-                >
-                  {item.label}
-                </a>
-              )
-            ))}
-            <button className="bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all">
-              Contact
-            </button>
+            <NavigationMenu 
+              items={menuItems}
+              className="text-sm text-gray-700 hover:text-purple-600 transition-colors font-semibold"
+              showContactButton={true}
+              onContactClick={() => setContactModalOpen(true)}
+              contactButtonClassName="bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all"
+            />
           </div>
 
           {/* Mobile Menu Button */}
@@ -65,33 +84,21 @@ export function Hero() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 mt-2 mx-4 sm:mx-6 bg-white rounded-2xl p-6 space-y-4 shadow-2xl border border-gray-200 z-30">
-            {menuItems.map((item) => (
-              item.isRoute ? (
-                <Link
-                  key={item.label}
-                  to={item.href}
-                  className="block text-sm text-gray-700 hover:text-purple-600 transition-colors py-2"
-                  style={{ fontWeight: 600 }}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="block text-sm text-gray-700 hover:text-purple-600 transition-colors py-2"
-                  style={{ fontWeight: 600 }}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              )
-            ))}
-            <button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all">
-              Contact
-            </button>
+          <div 
+            ref={mobileMenuRef}
+            className="md:hidden absolute top-full left-0 right-0 mt-2 mx-4 sm:mx-6 bg-white rounded-2xl p-6 space-y-4 shadow-2xl border border-gray-200 z-30"
+          >
+            <NavigationMenu 
+              items={menuItems}
+              onItemClick={() => setMobileMenuOpen(false)}
+              className="block text-sm text-gray-700 hover:text-purple-600 transition-colors py-2 font-semibold"
+              showContactButton={true}
+              onContactClick={() => {
+                setMobileMenuOpen(false);
+                setContactModalOpen(true);
+              }}
+              contactButtonClassName="w-full bg-gradient-to-r from-purple-600 to-purple-700 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all text-center"
+            />
           </div>
         )}
       </nav>
@@ -99,15 +106,25 @@ export function Hero() {
       {/* Hero Video Section */}
       <div className="relative min-h-[400px] md:min-h-[600px] bg-gradient-to-b from-gray-900 to-gray-800 overflow-hidden">
         {/* Background Video Loop */}
-        <video 
-          className="absolute inset-0 w-full h-full object-cover opacity-50"
-          autoPlay
-          loop
-          muted
-          playsInline
-        >
-          <source src="https://codewrx-images.s3.us-west-1.amazonaws.com/2024-05-29+08-29-42_1_1.mp4" type="video/mp4" />
-        </video>
+        {!videoError && videoSrc && (
+          <video 
+            className="absolute inset-0 w-full h-full object-cover opacity-50"
+            autoPlay
+            loop
+            muted
+            playsInline
+            loading="lazy"
+            onError={() => setVideoError(true)}
+            key={videoSrc}
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        )}
+        
+        {/* Fallback gradient if video fails to load */}
+        {videoError && (
+          <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-gray-900 to-gray-800 opacity-50"></div>
+        )}
         
         {/* Decorative Elements - Hidden on mobile for cleaner look */}
         <div className="hidden sm:block absolute top-20 left-10 w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
@@ -125,6 +142,9 @@ export function Hero() {
           </p>
         </div>
       </div>
+
+      {/* Contact Modal */}
+      <ContactModal open={contactModalOpen} onOpenChange={setContactModalOpen} />
     </div>
   );
 }

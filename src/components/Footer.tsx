@@ -1,7 +1,11 @@
 import { Github, Youtube, MessageCircle, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { ContactModal } from './ContactModal';
 
 export function Footer() {
+  const [contactModalOpen, setContactModalOpen] = useState(false);
+
   return (
     <footer className="bg-white py-8 md:py-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
@@ -44,13 +48,14 @@ export function Footer() {
           >
             <Youtube className="w-5 h-5" />
           </a>
-          <a 
-            href="#" 
-            className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-purple-600 hover:text-white transition-all shadow-md"
-            aria-label="Support"
+          <button
+            onClick={() => setContactModalOpen(true)}
+            className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-purple-600 hover:text-white transition-all shadow-md cursor-pointer"
+            aria-label="Contact Us"
+            type="button"
           >
             <HelpCircle className="w-5 h-5" />
-          </a>
+          </button>
         </div>
 
         {/* Links */}
@@ -76,6 +81,9 @@ export function Footer() {
           <p className="text-xs text-gray-600">Incorporated US, Delaware</p>
         </div>
       </div>
+
+      {/* Contact Modal */}
+      <ContactModal open={contactModalOpen} onOpenChange={setContactModalOpen} />
     </footer>
   );
 }
