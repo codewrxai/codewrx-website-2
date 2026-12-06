@@ -9,14 +9,14 @@ const EMAILOCTOPUS_FORM_ID = "f805d6c4-f19a-11f1-9be0-116183753e71";
 const CONTACT_EMAIL = "codewrxai@gmail.com";
 
 const FORM_CSS = `
-  html, body { margin: 0; padding: 0; background: transparent; color: #eef0ff;
+  html, body { margin: 0; padding: 0; background: transparent !important; color: #eef0ff; color-scheme: normal;
     font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
   .inline-container, .form-container, .emailoctopus-form-wrapper { background: transparent !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
   .main-form { display: flex !important; gap: 10px; flex-wrap: wrap; align-items: stretch; }
   .main-form > div { flex: 1 1 260px; margin: 0 !important; }
   .emailoctopus-form-row { margin: 0 !important; }
   input[type=email], input[type=text]:not([tabindex="-1"]) {
-    width: 100%; box-sizing: border-box; height: 56px; padding: 0 20px !important;
+    width: 100%; box-sizing: border-box; height: 56px !important; padding: 0 20px !important;
     border-radius: 999px !important; border: 1px solid rgba(255,255,255,.22) !important;
     background: rgba(255,255,255,.06) !important; color: #eef0ff !important; font-size: 16px !important;
     outline: none; box-shadow: none !important;
@@ -24,7 +24,7 @@ const FORM_CSS = `
   input[type=email]::placeholder { color: #8f94bd; }
   input[type=email]:focus { border-color: #6ff9ff !important; }
   input[type=submit] {
-    flex: 0 0 auto; width: auto !important; height: 56px; padding: 0 30px !important; margin: 0 !important;
+    flex: 0 0 auto; width: auto !important; height: 56px !important; padding: 0 30px !important; margin: 0 !important;
     border: 0 !important; border-radius: 999px !important; cursor: pointer; color: #fff !important;
     font: 600 17px Inter, system-ui, sans-serif !important;
     background: linear-gradient(100deg, #43aff3, #5d5ecf 55%, #c935f6) !important;
